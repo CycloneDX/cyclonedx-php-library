@@ -85,9 +85,6 @@ jobs:
           coverage: xdebug
         env:
           update: true
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Install PHPUnit
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/phpunit
@@ -320,9 +317,6 @@ jobs:
           coverage: none
         env:
           update: true
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Install composer-normalize
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/composer-normalize
@@ -355,9 +349,6 @@ jobs:
           coverage: none
         env:
           update: true
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Install phpmd
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/phpmd
@@ -389,9 +380,6 @@ jobs:
           coverage: none
         env:
           update: true
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Install dependencies
         run: composer install --no-dev --prefer-dist --no-interaction --no-progress
       - name: run all examples
