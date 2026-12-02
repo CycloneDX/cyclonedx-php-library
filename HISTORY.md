@@ -7,10 +7,10 @@ All notable changes to this project will be documented in this file.
 <!-- add unreleased items here -->
 
 * Fixed
-  * XML serialization normalizes values of type `normalizedString` as required by XML Schema ([#451] via [#PRNUM])
+  * XML serialization normalizes values of type `normalizedString` as required by XML Schema ([#451] via [#723])
 
 [#451]: https://github.com/CycloneDX/cyclonedx-php-library/issues/451
-[#PRNUM]: https://github.com/CycloneDX/cyclonedx-php-library/pull/PRNUM
+[#723]: https://github.com/CycloneDX/cyclonedx-php-library/pull/723
 
 ## 5.1.0 - 2026-11-25
 
