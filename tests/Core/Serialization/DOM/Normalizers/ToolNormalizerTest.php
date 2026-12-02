@@ -118,6 +118,40 @@ class ToolNormalizerTest extends TestCase
         );
     }
 
+    public function testNormalizeNormalizedStrings(): void
+    {
+        $tool = $this->createConfiguredStub(
+            Tool::class,
+            [
+                'getVendor' => "my\r\nVendor",
+                'getName' => "my\tName",
+                'getVersion' => "1.0\n",
+                'getHashes' => $this->createStub(HashDictionary::class),
+                'getExternalReferences' => $this->createStub(ExternalReferenceRepository::class),
+            ]
+        );
+        $spec = $this->createStub(_SpecProtocol::class);
+        $factory = $this->createConfiguredStub(
+            NormalizerFactory::class,
+            [
+                'getSpec' => $spec,
+                'getDocument' => new DOMDocument(),
+            ]
+        );
+        $normalizer = new ToolNormalizer($factory);
+
+        $actual = $normalizer->normalize($tool);
+
+        self::assertStringEqualsDomNode(
+            '<tool>'.
+            '<vendor>my  Vendor</vendor>'.
+            '<name>my Name</name>'.
+            '<version>1.0 </version>'.
+            '</tool>',
+            $actual
+        );
+    }
+
     public function testNormalizeMinimal(): void
     {
         $tool = $this->createConfiguredMock(

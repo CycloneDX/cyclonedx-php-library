@@ -203,6 +203,51 @@ class ComponentNormalizerTest extends TestCase
         );
     }
 
+    public function testNormalizeNormalizedStrings(): void
+    {
+        $component = $this->createConfiguredStub(
+            Component::class,
+            [
+                'getName' => "my\nName",
+                'getVersion' => "1.0\r\n",
+                'getType' => ComponentType::Library,
+                'getGroup' => "my\tGroup",
+                'getDescription' => "my\r\nmulti-line\ndescription",
+                'getAuthor' => "Jan\tKowalleck",
+                'getCopyright' => "(c) me\nand the gang",
+            ]
+        );
+        $spec = $this->createConfiguredStub(
+            _SpecProtocol::class,
+            [
+                'isSupportedComponentType' => true,
+                'supportsComponentAuthor' => true,
+            ]
+        );
+        $factory = $this->createConfiguredStub(
+            NormalizerFactory::class,
+            [
+                'getSpec' => $spec,
+                'getDocument' => new DOMDocument(),
+            ]
+        );
+        $normalizer = new Normalizers\ComponentNormalizer($factory);
+
+        $actual = $normalizer->normalize($component);
+
+        self::assertStringEqualsDomNode(
+            '<component type="library">'.
+            '<author>Jan Kowalleck</author>'.
+            '<group>my Group</group>'.
+            '<name>my Name</name>'.
+            '<version>1.0  </version>'.
+            '<description>my  multi-line description</description>'.
+            '<copyright>(c) me and the gang</copyright>'.
+            '</component>',
+            $actual
+        );
+    }
+
     public function testNormalizeLicenses(): void
     {
         $component = $this->createConfiguredMock(

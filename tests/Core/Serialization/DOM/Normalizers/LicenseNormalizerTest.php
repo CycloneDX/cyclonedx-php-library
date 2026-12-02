@@ -100,6 +100,12 @@ class LicenseNormalizerTest extends TestCase
             ],
             '<expression>MIT OR Apache-2.0</expression>',
         ];
+        yield 'license expression as normalizedString' => [
+            LicenseExpression::class, [
+                'getExpression' => "MIT\r\nOR\tApache-2.0",
+            ],
+            '<expression>MIT  OR Apache-2.0</expression>',
+        ];
         yield 'SPDX license' => [
             SpdxLicense::class, [
                 'getId' => 'MIT',
@@ -118,6 +124,14 @@ class LicenseNormalizerTest extends TestCase
             '<license>'.
                 '<name>copyright by the crew</name>'.
                 '<url>https://foo.bar</url>'.
+            '</license>',
+        ];
+        yield 'named license as normalizedString' => [
+            NamedLicense::class, [
+                'getName' => "copyright\nby the\tcrew\r",
+            ],
+            '<license>'.
+                '<name>copyright by the crew </name>'.
             '</license>',
         ];
     }

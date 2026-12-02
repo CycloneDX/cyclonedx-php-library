@@ -3,7 +3,7 @@
   <components>
     <component type="library" bom-ref="component">
       <name><![CDATA[name]]></name>
-      <description><![CDATA[	a  test   ]]></description>
+      <description><![CDATA[ a  test   ]]></description>
     </component>
   </components>
   <dependencies>

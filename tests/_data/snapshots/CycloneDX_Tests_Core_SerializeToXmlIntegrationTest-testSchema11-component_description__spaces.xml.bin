@@ -4,7 +4,7 @@
     <component type="library">
       <name><![CDATA[name]]></name>
       <version><![CDATA[]]></version>
-      <description><![CDATA[	a  test   ]]></description>
+      <description><![CDATA[ a  test   ]]></description>
     </component>
   </components>
 </bom>

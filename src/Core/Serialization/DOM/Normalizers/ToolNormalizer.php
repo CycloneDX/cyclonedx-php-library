@@ -24,6 +24,7 @@ declare(strict_types=1);
 namespace CycloneDX\Core\Serialization\DOM\Normalizers;
 
 use CycloneDX\Core\_helpers\SimpleDOM;
+use CycloneDX\Core\_helpers\XML as XmlHelper;
 use CycloneDX\Core\Collections\ExternalReferenceRepository;
 use CycloneDX\Core\Collections\HashDictionary;
 use CycloneDX\Core\Models\Tool;
@@ -42,9 +43,9 @@ class ToolNormalizer extends _BaseNormalizer
         return SimpleDOM::appendChildren(
             $doc->createElement('tool'),
             [
-                SimpleDOM::makeSafeTextElement($doc, 'vendor', $tool->getVendor()),
-                SimpleDOM::makeSafeTextElement($doc, 'name', $tool->getName()),
-                SimpleDOM::makeSafeTextElement($doc, 'version', $tool->getVersion()),
+                SimpleDOM::makeSafeTextElement($doc, 'vendor', XmlHelper::normalizedString($tool->getVendor())),
+                SimpleDOM::makeSafeTextElement($doc, 'name', XmlHelper::normalizedString($tool->getName())),
+                SimpleDOM::makeSafeTextElement($doc, 'version', XmlHelper::normalizedString($tool->getVersion())),
                 $this->normalizeHashes($tool->getHashes()),
                 $this->normalizeExternalReferences($tool->getExternalReferences()),
             ]

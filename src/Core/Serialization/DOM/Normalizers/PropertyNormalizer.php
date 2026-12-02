@@ -24,6 +24,7 @@ declare(strict_types=1);
 namespace CycloneDX\Core\Serialization\DOM\Normalizers;
 
 use CycloneDX\Core\_helpers\SimpleDOM;
+use CycloneDX\Core\_helpers\XML as XmlHelper;
 use CycloneDX\Core\Models\Property;
 use CycloneDX\Core\Serialization\DOM\_BaseNormalizer;
 use DomainException;
@@ -47,7 +48,7 @@ class PropertyNormalizer extends _BaseNormalizer
             throw new DomainException('empty name');
         }
 
-        $element = SimpleDOM::makeSafeTextElement($doc, 'property', $property->getValue(), false);
+        $element = SimpleDOM::makeSafeTextElement($doc, 'property', XmlHelper::normalizedString($property->getValue()), false);
         \assert(null !== $element);
 
         return SimpleDOM::setAttributes(

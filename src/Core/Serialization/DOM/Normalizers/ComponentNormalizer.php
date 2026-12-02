@@ -80,21 +80,21 @@ class ComponentNormalizer extends _BaseNormalizer
             [
                 // supplier
                 $spec->supportsComponentAuthor()
-                    ? SimpleDOM::makeSafeTextElement($document, 'author', $component->getAuthor())
+                    ? SimpleDOM::makeSafeTextElement($document, 'author', XmlHelper::normalizedString($component->getAuthor()))
                     : null,
                 // publisher
-                SimpleDOM::makeSafeTextElement($document, 'group', $group),
-                SimpleDOM::makeSafeTextElement($document, 'name', $name),
+                SimpleDOM::makeSafeTextElement($document, 'group', XmlHelper::normalizedString($group)),
+                SimpleDOM::makeSafeTextElement($document, 'name', XmlHelper::normalizedString($name)),
                 SimpleDOM::makeSafeTextElement($document, 'version',
                     null === $version && $spec->requiresComponentVersion()
                         ? ''
-                        : $version
+                        : XmlHelper::normalizedString($version)
                 ),
-                SimpleDOM::makeSafeTextElement($document, 'description', $component->getDescription()),
+                SimpleDOM::makeSafeTextElement($document, 'description', XmlHelper::normalizedString($component->getDescription())),
                 // scope
                 $this->normalizeHashes($component->getHashes()),
                 $this->normalizeLicenses($component->getLicenses()),
-                SimpleDOM::makeSafeTextElement($document, 'copyright', $component->getCopyright()),
+                SimpleDOM::makeSafeTextElement($document, 'copyright', XmlHelper::normalizedString($component->getCopyright())),
                 // cpe
                 $this->normalizePurl($component->getPackageUrl()),
                 // swid

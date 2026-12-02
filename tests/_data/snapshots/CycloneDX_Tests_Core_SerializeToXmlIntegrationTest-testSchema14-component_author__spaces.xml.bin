@@ -2,7 +2,7 @@
 <bom xmlns="http://cyclonedx.org/schema/bom/1.4" version="1">
   <components>
     <component type="library" bom-ref="component">
-      <author><![CDATA[	a  test   ]]></author>
+      <author><![CDATA[ a  test   ]]></author>
       <name><![CDATA[name]]></name>
     </component>
   </components>

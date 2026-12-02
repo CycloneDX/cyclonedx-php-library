@@ -68,6 +68,33 @@ class PropertyNormalizerTest extends TestCase
         );
     }
 
+    public function testNormalizeValueAsNormalizedString(): void
+    {
+        $property = $this->createConfiguredStub(
+            Property::class,
+            [
+                'getName' => 'myName',
+                'getValue' => "my\r\nmulti\tline value",
+            ]
+        );
+        $spec = $this->createStub(_SpecProtocol::class);
+        $factory = $this->createConfiguredStub(
+            NormalizerFactory::class,
+            [
+                'getSpec' => $spec,
+                'getDocument' => new DOMDocument(),
+            ]
+        );
+        $normalizer = new PropertyNormalizer($factory);
+
+        $actual = $normalizer->normalize($property);
+
+        self::assertStringEqualsDomNode(
+            '<property name="myName">my  multi line value</property>',
+            $actual
+        );
+    }
+
     public function testNormalizeThrowsWhenNameEmpty(): void
     {
         $property = $this->createConfiguredMock(

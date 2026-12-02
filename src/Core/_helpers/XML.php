@@ -57,6 +57,24 @@ abstract class XML
     }
 
     /**
+     * Make a string valid to XML::normalizedString spec.
+     *
+     * Replaces each carriage return, line feed and tab character with a space.
+     *
+     * @see https://www.w3.org/TR/xmlschema-2/#normalizedString
+     *
+     * @return string|null string on success; null if input was null
+     *
+     * @psalm-return ($str is null ? null : string)
+     */
+    public static function normalizedString(?string $str): ?string
+    {
+        return null === $str
+            ? null
+            : str_replace(["\r", "\n", "\t"], ' ', $str);
+    }
+
+    /**
      * @SuppressWarnings(PHPMD.ErrorControlOperator) as there is no easy way to control libxml warning output
      */
     public static function filterAnyUri(string $uri): bool

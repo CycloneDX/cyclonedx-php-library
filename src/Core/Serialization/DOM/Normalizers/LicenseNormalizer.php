@@ -51,7 +51,7 @@ class LicenseNormalizer extends _BaseNormalizer
         $element = SimpleDOM::makeSafeTextElement(
             $this->getNormalizerFactory()->getDocument(),
             'expression',
-            $license->getExpression()
+            XmlHelper::normalizedString($license->getExpression())
         );
         \assert(null !== $element);
 
@@ -92,7 +92,7 @@ class LicenseNormalizer extends _BaseNormalizer
                 ]),
             [
                 SimpleDOM::makeSafeTextElement($document, 'id', $id),
-                SimpleDOM::makeSafeTextElement($document, 'name', $name),
+                SimpleDOM::makeSafeTextElement($document, 'name', XmlHelper::normalizedString($name)),
                 SimpleDOM::makeSafeTextElement($document, 'url', XmlHelper::encodeAnyUriBE($license->getUrl())),
             ]
         );
