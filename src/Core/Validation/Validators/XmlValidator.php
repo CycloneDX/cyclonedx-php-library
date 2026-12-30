@@ -117,6 +117,7 @@ class XmlValidator extends BaseValidator
         $prevXmlUIE = libxml_use_internal_errors(true);
         libxml_clear_errors();
 
+        /** @psalm-suppress ArgumentTypeCoercion -- we accept every string - not only non-empty-string */
         $loaded = $doc->loadXML($xml, $options);
         $error = $loaded ? null : libxml_get_last_error();
 
